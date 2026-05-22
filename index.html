@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pizzaria Barreta</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #C0392B;
+    --red-dark: #922B21;
+    --orange: #E67E22;
+    --cream: #FDF6EC;
+    --brown: #4A2C17;
+    --brown-light: #7D4E2D;
+    --text: #2C1A0E;
+    --muted: #8B6B52;
+    --white: #FFFFFF;
+    --shadow: 0 8px 32px rgba(74,44,23,0.15);
+    --radius: 16px;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family:'DM Sans',sans-serif; background:var(--cream); color:var(--text); }
+
+  /* NAV */
+  nav {
+    position:fixed; top:0; width:100%; z-index:100;
+    background:rgba(253,246,236,0.95); backdrop-filter:blur(10px);
+    border-bottom:2px solid rgba(192,57,43,0.15);
+    padding:0 5%; display:flex; align-items:center; justify-content:space-between;
+    height:70px;
+  }
+  .logo { font-family:'Playfair Display',serif; font-size:1.7rem; font-weight:900; color:var(--red); letter-spacing:-0.5px; }
+  .logo span { color:var(--orange); font-style:italic; }
+  .nav-links { display:flex; gap:2rem; list-style:none; }
+  .nav-links a { text-decoration:none; color:var(--brown); font-weight:500; font-size:.9rem; transition:color .2s; }
+  .nav-links a:hover { color:var(--red); }
+  .cart-btn {
+    background:var(--red); color:var(--white); border:none; padding:.6rem 1.2rem;
+    border-radius:50px; font-family:'DM Sans',sans-serif; font-weight:500;
+    cursor:pointer; display:flex; align-items:center; gap:.5rem; font-size:.9rem;
+    transition:background .2s, transform .1s;
+  }
+  .cart-btn:hover { background:var(--red-dark); transform:scale(1.03); }
+  .cart-count {
+    background:var(--orange); color:white; border-radius:50%;
+    width:20px; height:20px; display:flex; align-items:center; justify-content:center;
+    font-size:.75rem; font-weight:700;
+  }
+
+  /* HERO */
+  .hero {
+    min-height:100vh; display:flex; align-items:center;
+    background: linear-gradient(135deg, #4A2C17 0%, #7D4E2D 40%, #C0392B 100%);
+    position:relative; overflow:hidden; padding:0 5%;
+  }
+  .hero::before {
+    content:''; position:absolute; inset:0;
+    background: radial-gradient(ellipse at 70% 50%, rgba(230,126,34,0.3) 0%, transparent 60%);
+  }
+  .hero-circles {
+    position:absolute; right:8%; top:50%; transform:translateY(-50%);
+    width:420px; height:420px; display:flex; align-items:center; justify-content:center;
+  }
+  .pizza-img {
+    width:360px; height:360px; border-radius:50%;
+    background: radial-gradient(circle, #F5CBA7 0%, #E59866 30%, #CA6F1E 60%, #7E5109 100%);
+    box-shadow: 0 0 0 20px rgba(255,255,255,0.05), 0 0 80px rgba(230,126,34,0.4);
+    display:flex; align-items:center; justify-content:center;
+    font-size:8rem; animation: float 4s ease-in-out infinite;
+    position:relative; z-index:1;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-18px)} }
+  .hero-content { position:relative; z-index:2; max-width:550px; }
+  .hero-tag { background:rgba(255,255,255,0.15); color:rgba(255,255,255,0.9); padding:.3rem .9rem; border-radius:20px; font-size:.8rem; display:inline-block; margin-bottom:1.2rem; }
+  .hero h1 { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,4.2rem); color:white; line-height:1.1; margin-bottom:1rem; }
+  .hero h1 em { color:var(--orange); font-style:italic; }
+  .hero p { color:rgba(255,255,255,0.8); font-size:1.05rem; line-height:1.7; margin-bottom:2rem; }
+  .hero-btns { display:flex; gap:1rem; flex-wrap:wrap; }
+  .btn-primary { background:var(--orange); color:white; padding:.9rem 2rem; border-radius:50px; text-decoration:none; font-weight:600; transition:transform .2s, box-shadow .2s; }
+  .btn-primary:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(230,126,34,0.5); }
+  .btn-ghost { background:transparent; color:white; padding:.9rem 2rem; border-radius:50px; text-decoration:none; font-weight:500; border:2px solid rgba(255,255,255,0.4); transition:background .2s; }
+  .btn-ghost:hover { background:rgba(255,255,255,0.15); }
+
+  /* INFO BAR */
+  .info-bar { background:var(--red); color:white; padding:1rem 5%; display:flex; justify-content:center; gap:3rem; flex-wrap:wrap; }
+  .info-item { display:flex; align-items:center; gap:.5rem; font-size:.9rem; }
+
+  /* SECTIONS */
+  section { padding:5rem 5%; }
+  .section-label { color:var(--red); font-size:.8rem; font-weight:600; letter-spacing:3px; text-transform:uppercase; margin-bottom:.5rem; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(1.8rem,3vw,2.8rem); margin-bottom:2.5rem; color:var(--brown); }
+
+  /* MENU */
+  .menu-bg { background:white; }
+  .categories { display:flex; gap:.8rem; margin-bottom:2rem; flex-wrap:wrap; }
+  .cat-btn { padding:.5rem 1.3rem; border-radius:50px; border:2px solid var(--red); background:transparent; color:var(--red); font-family:'DM Sans',sans-serif; font-weight:500; cursor:pointer; transition:all .2s; font-size:.9rem; }
+  .cat-btn.active, .cat-btn:hover { background:var(--red); color:white; }
+  .products-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(280px,1fr)); gap:1.5rem; }
+  .product-card {
+    background:var(--cream); border-radius:var(--radius); overflow:hidden;
+    box-shadow:var(--shadow); transition:transform .25s, box-shadow .25s;
+    border:1px solid rgba(192,57,43,0.08);
+  }
+  .product-card:hover { transform:translateY(-6px); box-shadow:0 16px 40px rgba(74,44,23,0.2); }
+  .product-img { height:180px; display:flex; align-items:center; justify-content:center; font-size:5rem; background:linear-gradient(135deg,#FEF9F0,#FDE8CC); }
+  .product-info { padding:1.2rem; }
+  .product-name { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; margin-bottom:.3rem; color:var(--brown); }
+  .product-desc { font-size:.85rem; color:var(--muted); line-height:1.5; margin-bottom:1rem; }
+  .product-footer { display:flex; align-items:center; justify-content:space-between; }
+  .product-price { font-size:1.2rem; font-weight:700; color:var(--red); }
+  .add-btn {
+    background:var(--red); color:white; border:none; width:38px; height:38px;
+    border-radius:50%; font-size:1.4rem; cursor:pointer; transition:transform .15s, background .2s;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .add-btn:hover { background:var(--red-dark); transform:scale(1.1); }
+  .product-qty { display:flex; align-items:center; gap:.5rem; }
+  .qty-btn { background:var(--cream); color:var(--red); border:2px solid var(--red); width:30px; height:30px; border-radius:50%; cursor:pointer; font-size:1rem; font-weight:700; transition:all .2s; }
+  .qty-btn:hover { background:var(--red); color:white; }
+  .qty-num { font-weight:700; min-width:20px; text-align:center; }
+
+  /* SOBRE */
+  .sobre { background:var(--cream); }
+  .sobre-inner { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+  .sobre-img-wrap { position:relative; }
+  .sobre-img {
+    width:100%; aspect-ratio:4/3; border-radius:var(--radius);
+    background:linear-gradient(135deg,var(--brown),var(--orange));
+    display:flex; align-items:center; justify-content:center; font-size:7rem;
+    box-shadow:var(--shadow);
+  }
+  .sobre-badge {
+    position:absolute; bottom:-20px; right:-20px;
+    background:var(--red); color:white; padding:1.2rem;
+    border-radius:var(--radius); text-align:center; box-shadow:var(--shadow);
+  }
+  .sobre-badge strong { font-size:2rem; display:block; font-family:'Playfair Display',serif; }
+  .sobre-badge span { font-size:.75rem; }
+  .sobre-text p { color:var(--muted); line-height:1.8; margin-bottom:1rem; }
+  .features { display:flex; gap:1.5rem; margin-top:2rem; flex-wrap:wrap; }
+  .feature { display:flex; align-items:center; gap:.6rem; font-size:.9rem; font-weight:500; color:var(--brown); }
+
+  /* CONTATO */
+  .contato { background:var(--brown); color:white; }
+  .contato .section-title { color:white; }
+  .contato .section-label { color:var(--orange); }
+  .contato-grid { display:grid; grid-template-columns:1fr 1fr; gap:3rem; }
+  .contato-info h3 { font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1.2rem; color:var(--orange); }
+  .contato-item { display:flex; gap:.8rem; margin-bottom:1rem; color:rgba(255,255,255,0.85); font-size:.95rem; }
+  .contato-item .icon { font-size:1.2rem; flex-shrink:0; }
+  .social-links { display:flex; gap:1rem; margin-top:1.5rem; }
+  .social-link { background:rgba(255,255,255,0.1); color:white; padding:.6rem 1.2rem; border-radius:50px; text-decoration:none; font-size:.85rem; transition:background .2s; }
+  .social-link:hover { background:var(--orange); }
+  .horarios h3 { font-family:'Playfair Display',serif; font-size:1.4rem; margin-bottom:1.2rem; color:var(--orange); }
+  .horario-item { display:flex; justify-content:space-between; padding:.6rem 0; border-bottom:1px solid rgba(255,255,255,0.1); font-size:.9rem; color:rgba(255,255,255,0.85); }
+
+  /* FOOTER */
+  footer { background:#2C1A0E; color:rgba(255,255,255,0.5); text-align:center; padding:1.5rem; font-size:.85rem; }
+
+  /* CART SIDEBAR */
+  .cart-overlay { position:fixed; inset:0; background:rgba(0,0,0,0.5); z-index:200; opacity:0; pointer-events:none; transition:opacity .3s; }
+  .cart-overlay.open { opacity:1; pointer-events:all; }
+  .cart-sidebar {
+    position:fixed; right:0; top:0; bottom:0; width:380px; max-width:95vw;
+    background:var(--cream); z-index:201; padding:2rem;
+    transform:translateX(100%); transition:transform .3s cubic-bezier(.4,0,.2,1);
+    display:flex; flex-direction:column;
+    box-shadow:-8px 0 40px rgba(74,44,23,0.2);
+  }
+  .cart-sidebar.open { transform:translateX(0); }
+  .cart-header { display:flex; align-items:center; justify-content:space-between; margin-bottom:1.5rem; }
+  .cart-header h2 { font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--brown); }
+  .close-btn { background:none; border:none; font-size:1.5rem; cursor:pointer; color:var(--muted); transition:color .2s; }
+  .close-btn:hover { color:var(--red); }
+  .cart-items { flex:1; overflow-y:auto; }
+  .cart-item { display:flex; gap:1rem; padding:1rem 0; border-bottom:1px solid rgba(192,57,43,0.1); }
+  .cart-item-emoji { font-size:2.2rem; flex-shrink:0; }
+  .cart-item-info { flex:1; }
+  .cart-item-name { font-weight:600; font-size:.95rem; color:var(--brown); }
+  .cart-item-price { color:var(--red); font-size:.9rem; font-weight:600; }
+  .cart-item-ctrl { display:flex; align-items:center; gap:.5rem; margin-top:.4rem; }
+  .cart-item-ctrl button { background:var(--cream); border:1px solid rgba(192,57,43,0.3); color:var(--red); width:26px; height:26px; border-radius:50%; cursor:pointer; font-size:.9rem; font-weight:700; }
+  .cart-item-ctrl span { font-size:.9rem; font-weight:700; min-width:16px; text-align:center; }
+  .remove-item { background:none; border:none; color:var(--muted); cursor:pointer; font-size:1rem; margin-left:auto; }
+  .remove-item:hover { color:var(--red); }
+  .cart-empty { text-align:center; padding:3rem 0; color:var(--muted); }
+  .cart-empty .icon { font-size:3rem; margin-bottom:1rem; }
+  .cart-footer { border-top:2px solid rgba(192,57,43,0.15); padding-top:1.5rem; margin-top:1rem; }
+  .cart-total { display:flex; justify-content:space-between; font-size:1.2rem; font-weight:700; margin-bottom:1rem; color:var(--brown); }
+  .cart-total span:last-child { color:var(--red); }
+  .order-obs { width:100%; padding:.7rem 1rem; border:1.5px solid rgba(192,57,43,0.25); border-radius:10px; font-family:'DM Sans',sans-serif; font-size:.9rem; resize:none; background:white; margin-bottom:1rem; color:var(--text); }
+  .whats-btn {
+    width:100%; background:#25D366; color:white; border:none; padding:1rem;
+    border-radius:50px; font-family:'DM Sans',sans-serif; font-size:1rem; font-weight:700;
+    cursor:pointer; display:flex; align-items:center; justify-content:center; gap:.6rem;
+    transition:background .2s, transform .1s;
+  }
+  .whats-btn:hover { background:#1ebe5b; transform:scale(1.02); }
+
+  /* TOAST */
+  .toast {
+    position:fixed; bottom:2rem; left:50%; transform:translateX(-50%) translateY(80px);
+    background:var(--brown); color:white; padding:.8rem 1.5rem;
+    border-radius:50px; font-size:.9rem; z-index:300;
+    transition:transform .3s; box-shadow:var(--shadow);
+  }
+  .toast.show { transform:translateX(-50%) translateY(0); }
+
+  @media(max-width:768px) {
+    .hero-circles { display:none; }
+    .sobre-inner, .contato-grid { grid-template-columns:1fr; }
+    .nav-links { display:none; }
+    .sobre-badge { right:0; bottom:-10px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">🍕 Barreta<span>'s</span></div>
+  <ul class="nav-links">
+    <li><a href="#menu">Cardápio</a></li>
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+  <button class="cart-btn" onclick="toggleCart()">
+    🛒 Carrinho <span class="cart-count" id="cartCount">0</span>
+  </button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="hero-tag">🔥 Entrega em até 40 minutos</div>
+    <h1>A pizza que você <em>merece</em> provar</h1>
+    <p>Massa artesanal, ingredientes selecionados e o sabor autêntico de uma pizzaria de família. Feita com amor desde 2010.</p>
+    <div class="hero-btns">
+      <a href="#menu" class="btn-primary">Ver Cardápio</a>
+      <a href="#contato" class="btn-ghost">Nossa Localização</a>
+    </div>
+  </div>
+  <div class="hero-circles">
+    <div class="pizza-img">🍕</div>
+  </div>
+</section>
+
+<!-- INFO BAR -->
+<div class="info-bar">
+  <div class="info-item">📍 Rua das Pizzas, 123 — Centro</div>
+  <div class="info-item">📞 (69) 9 8133-6994</div>
+  <div class="info-item">🕐 Seg–Sex 18h–23h | Sáb–Dom 17h–00h</div>
+  <div class="info-item">🛵 Entrega a partir de R$5,00</div>
+</div>
+
+<!-- MENU -->
+<section id="menu" class="menu-bg">
+  <div class="section-label">Nossa Seleção</div>
+  <h2 class="section-title">Cardápio Completo</h2>
+  <div class="categories">
+    <button class="cat-btn active" onclick="filterCat('todos',this)">Todos</button>
+    <button class="cat-btn" onclick="filterCat('pizzas',this)">🍕 Pizzas Salgadas</button>
+    <button class="cat-btn" onclick="filterCat('doces',this)">🍫 Pizzas Doces</button>
+    <button class="cat-btn" onclick="filterCat('bebidas',this)">🥤 Bebidas</button>
+    <button class="cat-btn" onclick="filterCat('bordas',this)">⭐ Bordas Recheadas</button>
+  </div>
+  <div class="products-grid" id="productsGrid"></div>
+</section>
+
+<!-- SOBRE -->
+<section id="sobre" class="sobre">
+  <div class="sobre-inner">
+    <div class="sobre-img-wrap">
+      <div class="sobre-img">🍕</div>
+      <div class="sobre-badge">
+        <strong>13+</strong>
+        <span>Anos de Tradição</span>
+      </div>
+    </div>
+    <div class="sobre-text">
+      <div class="section-label">Nossa História</div>
+      <h2 class="section-title">Feita com paixão, servida com amor</h2>
+      <p>A Pizzaria Barreta nasceu do sonho de oferecer uma pizza de verdade para a cidade. Usamos massa de fermentação natural, molho artesanal de tomates selecionados e ingredientes frescos todos os dias.</p>
+      <p>Nosso forno a lenha garante aquela casquinha crocante por fora, macia por dentro — a pizza do jeito que tem que ser.</p>
+      <div class="features">
+        <div class="feature">🔥 Forno a Lenha</div>
+        <div class="feature">🌿 Ingredientes Frescos</div>
+        <div class="feature">🍞 Massa Artesanal</div>
+        <div class="feature">🛵 Delivery Rápido</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTATO -->
+<section id="contato" class="contato">
+  <div class="section-label">Fale Conosco</div>
+  <h2 class="section-title">Onde Estamos</h2>
+  <div class="contato-grid">
+    <div class="contato-info">
+      <h3>📍 Localização</h3>
+      <div class="contato-item"><span class="icon">📌</span><span>Rua das Pizzas, 123 — Bairro Centro<br>Ji-Paraná – RO, CEP 76900-000</span></div>
+      <div class="contato-item"><span class="icon">📞</span><span>(69) 9 8133-6994</span></div>
+      <div class="contato-item"><span class="icon">📧</span><span>barreta@pizzaria.com.br (fictício)</span></div>
+      <div class="social-links">
+        <a href="https://instagram.com/pizzariabarreta" target="_blank" class="social-link">📸 @pizzariabarreta</a>
+        <a href="https://wa.me/5569981336994" target="_blank" class="social-link">💬 WhatsApp</a>
+      </div>
+    </div>
+    <div class="horarios">
+      <h3>🕐 Horários</h3>
+      <div class="horario-item"><span>Segunda a Quinta</span><span>18h às 23h</span></div>
+      <div class="horario-item"><span>Sexta-Feira</span><span>18h às 00h</span></div>
+      <div class="horario-item"><span>Sábado</span><span>17h às 00h</span></div>
+      <div class="horario-item"><span>Domingo</span><span>17h às 23h</span></div>
+      <div class="horario-item"><span>Delivery</span><span>Mesmo horário</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2024 Pizzaria Barreta — Todos os direitos reservados | Ji-Paraná – RO</footer>
+
+<!-- CART SIDEBAR -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-sidebar" id="cartSidebar">
+  <div class="cart-header">
+    <h2>🛒 Seu Pedido</h2>
+    <button class="close-btn" onclick="toggleCart()">✕</button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer" id="cartFooter" style="display:none">
+    <div class="cart-total">
+      <span>Total</span>
+      <span id="cartTotal">R$ 0,00</span>
+    </div>
+    <textarea class="order-obs" id="orderObs" rows="2" placeholder="Observações (ex: sem cebola, troco para R$50...)"></textarea>
+    <button class="whats-btn" onclick="sendWhatsApp()">
+      <svg width="22" height="22" viewBox="0 0 32 32" fill="white"><path d="M16 1C7.7 1 1 7.7 1 16c0 2.7.7 5.3 2 7.6L1 31l7.6-2c2.2 1.2 4.7 1.9 7.4 1.9 8.3 0 15-6.7 15-15S24.3 1 16 1zm7.9 21.4c-.3.9-1.8 1.7-2.5 1.8-.6.1-1.4.1-2.3-.1-.5-.1-1.2-.4-2-.7-3.5-1.5-5.8-5-6-5.3-.2-.3-1.4-1.8-1.4-3.5s.9-2.5 1.2-2.8c.3-.3.7-.4.9-.4s.4 0 .6.01c.2 0 .4-.01.6.5.2.6.8 2 .9 2.1.1.2.1.4 0 .6-.1.2-.2.3-.3.4l-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.3 2.5 1.5.3.1.5.1.7-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.7-.1l2.3 1.1c.3.1.5.2.5.4.1.2 0 1.1-.3 2z"/></svg>
+      Enviar Pedido pelo WhatsApp
+    </button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+const WHATSAPP = "5569981336994";
+
+const products = [
+  // PIZZAS SALGADAS
+  { id:1, cat:'pizzas', emoji:'🍕', name:'Calabresa Barreta', desc:'Calabresa fatiada, cebola roxa, azeitonas e orégano. A clássica da casa!', price:45.90 },
+  { id:2, cat:'pizzas', emoji:'🧀', name:'Quatro Queijos', desc:'Mussarela, provolone, catupiry e parmesão. Para os amantes de queijo.', price:52.90 },
+  { id:3, cat:'pizzas', emoji:'🍖', name:'Frango com Catupiry', desc:'Peito de frango desfiado, catupiry cremoso e mussarela derretida.', price:48.90 },
+  { id:4, cat:'pizzas', emoji:'🥩', name:'Carne Seca Especial', desc:'Carne seca desfiada, cebola caramelizada e mussarela. Sabor do sertão!', price:55.90 },
+  { id:5, cat:'pizzas', emoji:'🌿', name:'Margherita', desc:'Molho de tomate, mussarela de búfala, manjericão fresco e azeite.', price:47.90 },
+  { id:6, cat:'pizzas', emoji:'🦐', name:'Camarão Premium', desc:'Camarão refogado, catupiry, palmito e mussarela. Nossa queridinha!', price:64.90 },
+  // PIZZAS DOCES
+  { id:7, cat:'doces', emoji:'🍫', name:'Chocolate Belga', desc:'Chocolate meio amargo belga com morangos frescos e granulado.', price:44.90 },
+  { id:8, cat:'doces', emoji:'🍌', name:'Banana Nevada', desc:'Banana caramelizada, canela, leite condensado e coco ralado.', price:40.90 },
+  { id:9, cat:'doces', emoji:'🍓', name:'Morango com Nutella', desc:'Camada generosa de Nutella com morangos frescos laminados.', price:49.90 },
+  // BEBIDAS
+  { id:10, cat:'bebidas', emoji:'🥤', name:'Refrigerante Lata', desc:'Coca-Cola, Guaraná, Fanta ou Sprite. 350ml gelado.', price:6.00 },
+  { id:11, cat:'bebidas', emoji:'🍺', name:'Cerveja Long Neck', desc:'Heineken ou Budweiser 330ml. Bem geladinha!', price:9.90 },
+  { id:12, cat:'bebidas', emoji:'💧', name:'Água Mineral', desc:'Sem gás ou com gás. 500ml.', price:4.00 },
+  { id:13, cat:'bebidas', emoji:'🧃', name:'Suco Natural', desc:'Laranja, limão ou maracujá. 400ml feito na hora.', price:10.90 },
+  // BORDAS
+  { id:14, cat:'bordas', emoji:'⭐', name:'Borda Catupiry', desc:'Adicione borda recheada de catupiry original à sua pizza.', price:8.00 },
+  { id:15, cat:'bordas', emoji:'🧀', name:'Borda Cheddar', desc:'Borda recheada com cheddar cremoso.', price:8.00 },
+  { id:16, cat:'bordas', emoji:'🍫', name:'Borda Chocolate', desc:'Borda com chocolate ao leite (para pizzas doces).', price:9.00 },
+];
+
+let cart = [];
+let currentCat = 'todos';
+
+function fmtPrice(p) { return 'R$ ' + p.toFixed(2).replace('.',','); }
+
+function renderProducts() {
+  const filtered = currentCat === 'todos' ? products : products.filter(p => p.cat === currentCat);
+  const grid = document.getElementById('productsGrid');
+  grid.innerHTML = filtered.map(p => {
+    const item = cart.find(c => c.id === p.id);
+    const qty = item ? item.qty : 0;
+    return `<div class="product-card" data-cat="${p.cat}">
+      <div class="product-img">${p.emoji}</div>
+      <div class="product-info">
+        <div class="product-name">${p.name}</div>
+        <div class="product-desc">${p.desc}</div>
+        <div class="product-footer">
+          <div class="product-price">${fmtPrice(p.price)}</div>
+          ${qty === 0
+            ? `<button class="add-btn" onclick="addToCart(${p.id})">+</button>`
+            : `<div class="product-qty">
+                <button class="qty-btn" onclick="removeFromCart(${p.id})">−</button>
+                <span class="qty-num">${qty}</span>
+                <button class="qty-btn" onclick="addToCart(${p.id})">+</button>
+               </div>`
+          }
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function filterCat(cat, btn) {
+  currentCat = cat;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderProducts();
+}
+
+function addToCart(id) {
+  const p = products.find(x => x.id === id);
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty++;
+  else cart.push({...p, qty:1});
+  updateCart();
+  showToast(`${p.emoji} ${p.name} adicionado!`);
+}
+
+function removeFromCart(id) {
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  cart[idx].qty--;
+  if (cart[idx].qty === 0) cart.splice(idx,1);
+  updateCart();
+}
+
+function updateCart() {
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const count = cart.reduce((s,i) => s + i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  const cartItems = document.getElementById('cartItems');
+  const cartFooter = document.getElementById('cartFooter');
+  if (cart.length === 0) {
+    cartItems.innerHTML = `<div class="cart-empty"><div class="icon">🛒</div><p>Seu carrinho está vazio.<br>Adicione uma pizza deliciosa!</p></div>`;
+    cartFooter.style.display = 'none';
+  } else {
+    cartItems.innerHTML = cart.map(i => `
+      <div class="cart-item">
+        <div class="cart-item-emoji">${i.emoji}</div>
+        <div class="cart-item-info">
+          <div class="cart-item-name">${i.name}</div>
+          <div class="cart-item-price">${fmtPrice(i.price)}</div>
+          <div class="cart-item-ctrl">
+            <button onclick="removeFromCart(${i.id})">−</button>
+            <span>${i.qty}</span>
+            <button onclick="addToCart(${i.id})">+</button>
+            <button class="remove-item" onclick="deleteItem(${i.id})">🗑️</button>
+          </div>
+        </div>
+      </div>`).join('');
+    cartFooter.style.display = 'block';
+    document.getElementById('cartTotal').textContent = fmtPrice(total);
+  }
+  renderProducts();
+}
+
+function deleteItem(id) {
+  cart = cart.filter(c => c.id !== id);
+  updateCart();
+}
+
+function toggleCart() {
+  document.getElementById('cartSidebar').classList.toggle('open');
+  document.getElementById('cartOverlay').classList.toggle('open');
+}
+
+function sendWhatsApp() {
+  if (cart.length === 0) return;
+  const obs = document.getElementById('orderObs').value;
+  const total = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  let msg = '🍕 *Pizzaria Barreta — Novo Pedido*\n\n';
+  msg += '*Itens:*\n';
+  cart.forEach(i => {
+    msg += `• ${i.qty}x ${i.name} — ${fmtPrice(i.price * i.qty)}\n`;
+  });
+  msg += `\n*Total: ${fmtPrice(total)}*`;
+  if (obs.trim()) msg += `\n\n*Observações:* ${obs.trim()}`;
+  msg += '\n\n_Pedido enviado pelo site_ 🙌';
+  window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(msg)}`, '_blank');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+renderProducts();
+updateCart();
+</script>
+</body>
+</html>
